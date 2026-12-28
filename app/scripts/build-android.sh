@@ -111,14 +111,18 @@ cargo build \
     2>&1 | tee cargo-android-arm64.log
 
 # ------------------------------------------------------------
-# 5. Dioxus build (ARM64 + x86_64)
+# 5. Dioxus build ARM64 (móviles reales)
 # ------------------------------------------------------------
 
 echo
-echo "==> Compilando Dioxus Android..."
+echo "==> Compilando Dioxus Android ARM64..."
+
+# Limpia librerías nativas de compilaciones anteriores (evita ABIs obsoletas)
+rm -rf "$PROJECT_DIR/target/dx/wol-app/release/android/app/app/src/main/jniLibs"
 
 dx build \
     --platform android \
+    --target aarch64-linux-android \
     --release \
     --verbose
 
@@ -174,9 +178,8 @@ echo "APK generada:"
 echo "$APK"
 
 echo
-echo "Arquitecturas compiladas:"
-echo "- ARM64"
-echo "- x86_64"
+echo "Arquitectura compilada:"
+echo "- ARM64 (arm64-v8a)"
 
 echo
 echo "Para instalarla manualmente:"

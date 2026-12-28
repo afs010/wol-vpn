@@ -17,7 +17,7 @@ Necesitas Android Studio con SDK y NDK (y `dioxus-cli` 0.7.x).
     cd app
     ./scripts/build-android.sh
 
-El script (adaptado del proyecto weift) compila ARM64 y x86_64, ejecuta
+El script (adaptado del proyecto weift) compila ARM64 (arm64-v8a), ejecuta
 `scripts/prepare-android.py` (que aplica el icono de `app/assets/`, generado a
 partir del logo de la raíz, el nombre "WoL VPN", el paquete y la versión) y
 genera la APK con Gradle en:
